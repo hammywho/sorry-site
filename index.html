@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>I'm Sorry 💐</title>
+<style>
+/* --- Reset --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* --- Body --- */
+body {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(145deg, #ffe6ee, #fffaf0);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  overflow: hidden;
+  position: relative;
+}
+
+/* --- Card --- */
+.card {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 45px 55px;
+  border-radius: 30px;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+  animation: pop 1s ease;
+  max-width: 400px;
+  position: relative;
+}
+
+h1 {
+  color: #ff4d6d;
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-shadow: 1px 1px 8px rgba(255,77,109,0.3);
+}
+
+p {
+  color: #555;
+  font-size: 1.15rem;
+  line-height: 1.7;
+}
+
+/* --- Card Glow --- */
+.card::before {
+  content: '';
+  position: absolute;
+  top: -25px;
+  left: -25px;
+  width: calc(100% + 50px);
+  height: calc(100% + 50px);
+  background: radial-gradient(circle, rgba(255,77,109,0.15), transparent 70%);
+  border-radius: 35px;
+  z-index: -1;
+}
+
+/* --- Pop Animation --- */
+@keyframes pop {
+  0% { transform: scale(0); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* --- Petal Animation --- */
+.petal {
+  position: absolute;
+  font-size: 20px;
+  animation: float 10s linear infinite;
+  pointer-events: none;
+  user-select: none;
+  opacity: 0;
+}
+
+@keyframes float {
+  0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+  10% { opacity: 1; }
+  50% { transform: translateY(50vh) rotate(180deg); }
+  100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+  <h1>I'm Sorry 💖</h1>
+  <p>Please forgive me.<br>You mean the world to me 🌸</p>
+</div>
+
+<script>
+const petals = ["🌸","🌷","🌹","💐","🌼"];
+setInterval(() => {
+  const p = document.createElement("div");
+  p.className = "petal";
+  p.innerText = petals[Math.floor(Math.random() * petals.length)];
+  p.style.left = Math.random() * 90 + "vw";
+  p.style.fontSize = 18 + Math.random() * 18 + "px"; // size variation
+  p.style.animationDuration = 8 + Math.random() * 5 + "s"; // speed variation
+  document.body.appendChild(p);
+  setTimeout(() => p.remove(), 13000);
+}, 400);
+</script>
+
+</body>
+</html>
